@@ -36,10 +36,9 @@ MODEL, PRETRAINED = "ViT-B-32-SigLIP2-256", "webli"
 #   MODEL, PRETRAINED = "ViT-B-16-SigLIP2-256", "webli"
 #   MODEL, PRETRAINED = "ViT-L-16-SigLIP2-256", "webli"
 
-# SigLIP was trained on lowercase captions ending in a full stop.
-# Wrapping a bare word in this template makes the scores noticeably
-# steadier. Pass template="{}" to switch it off and compare.
-TEMPLATE = "a photo of {}."
+# Text goes in exactly as you type it. To wrap every word in a caption,
+# e.g. template="a photo of {}.", pass it to encode_texts and compare.
+TEMPLATE = "{}"
 
 
 @lru_cache(maxsize=1)

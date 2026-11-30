@@ -4,7 +4,7 @@
 would otherwise retype.** It arrives in week 2; week 1 does everything by
 hand, so you have seen what is inside before you use it.
 
-> **Why it exists.** Without it, half of `ch06_search_edit/02_auto_edit.py`
+> **Why it exists.** Without it, half of `ch06_search_edit/03_auto_edit.py`
 > would be ffmpeg string handling, and the actual lesson — select, order,
 > join — would be buried under it.
 >

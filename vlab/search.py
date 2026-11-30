@@ -13,7 +13,7 @@ vectors() stacks them into one matrix, so a search always runs across
 every film in the archive at once.
 
 ONE ROW PER STILL, NOT PER SHOT
-A shot is represented by several stills (ch05-02), and each one keeps its
+A shot is represented by several stills (ch06-01), and each one keeps its
 own row. A shot's score is then the score of its BEST still - per_shot()
 below. That is the question people actually ask of footage: is this thing
 in there anywhere? Averaging the stills into one vector would ask a
@@ -44,7 +44,7 @@ def vectors(cat: dict):
         ids += json.loads(meta.read_text())["ids"]
         blocks.append(np.load(npy))
     if not blocks:
-        raise SystemExit("no vectors yet - run ch05_siglip/03_embed_shots.py first")
+        raise SystemExit("no vectors yet - run ch06_search_edit/01_embed_archive.py first")
     E = np.concatenate(blocks)
     # rows of shots that have been cut again since are left out
     known = {s["id"] for s in cat["shots"]}
@@ -79,7 +79,7 @@ def _check(E, dim: int) -> None:
             f"the stored vectors are {E.shape[1]}-dimensional but this model "
             f"makes {dim}-dimensional ones.\n"
             f"They were embedded with a different model. Re-run:\n"
-            f"    python ch05_siglip/03_embed_shots.py --redo")
+            f"    python ch06_search_edit/01_embed_archive.py --redo")
 
 
 def rank(cat: dict, query: str) -> list:
