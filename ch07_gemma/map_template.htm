@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- The page 01_map_embeddings.py fills in: the shots arrive where it says DATA. -->
+<meta charset="utf-8">
+<title>map of the archive</title>
+<style>
+  body { margin: 0; font: 13px/1.5 system-ui, sans-serif; background: #fff; overflow: hidden }
+  #stage { position: fixed; inset: 0 320px 0 0; cursor: grab }
+  #lines { position: absolute; inset: 0 }
+  .t { position: absolute; cursor: pointer; user-select: none }
+  .t:hover { outline: 2px solid #000 }
+  #panel { position: fixed; top: 0; right: 0; width: 320px; height: 100%; box-sizing: border-box;
+           padding: 16px; border-left: 1px solid #ddd; overflow-y: auto }
+  #panel video { width: 100% }
+  #panel .id { font-family: monospace; font-weight: bold }
+  #panel .muted { color: #888 }
+</style>
+<div id="stage"><canvas id="lines"></canvas></div>
+<div id="panel"><p class="muted">click a thumbnail to play the shot<br>
+  drag to move (3D: to turn) · scroll to zoom</p></div>
+<script>
+const D = /*DATA*/null;
+const stage = document.getElementById("stage");
+const canvas = document.getElementById("lines"), pen = canvas.getContext("2d");
+let turnX = 0, turnY = 0, zoom = 1, panX = 0, panY = 0, drag = null, moved = false;
+
+// one thumbnail per shot
+const thumbs = D.points.map(p => {
+  const im = new Image();
+  im.src = p.img; im.className = "t"; im.draggable = false;
+  im.onclick = () => { if (!moved) show(p); };
+  stage.appendChild(im);
+  return im;
+});
+
+// place every thumbnail and line on the screen
+function draw() {
+  const W = stage.clientWidth, H = stage.clientHeight, size = Math.min(W, H) * 0.45 * zoom;
+  const [cx, sx, cy, sy] = [Math.cos(turnX), Math.sin(turnX), Math.cos(turnY), Math.sin(turnY)];
+  const pos = D.points.map(p => {
+    let x = p.x * cy + p.z * sy, z = p.z * cy - p.x * sy;    // turn around the vertical axis
+    const y = p.y * cx - z * sx; z = p.y * sx + z * cx;        // then around the horizontal one
+    const near = D.dims === 3 ? 3 / (3 + z) : 1;               // far away = smaller
+    return { x: W / 2 + panX + x * size * near, y: H / 2 + panY + y * size * near, near, z };
+  });
+  canvas.width = W; canvas.height = H;
+  pen.strokeStyle = "#bbb"; pen.beginPath();
+  for (const [i, j] of D.links) { pen.moveTo(pos[i].x, pos[i].y); pen.lineTo(pos[j].x, pos[j].y); }
+  pen.stroke();
+  thumbs.forEach((im, i) => {
+    const w = D.thumb * pos[i].near;
+    im.style.width = w + "px";
+    im.style.left = pos[i].x - w / 2 + "px";
+    im.style.top = pos[i].y - w * 0.28 + "px";
+    im.style.zIndex = Math.round(1000 - pos[i].z * 100);       // near ones on top
+  });
+}
+
+// the panel on the right: the shot, playing, and what is known about it
+function show(p) {
+  const panel = document.getElementById("panel");
+  panel.innerHTML = "";
+  const add = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    el.textContent = text; if (cls) el.className = cls;
+    panel.appendChild(el); return el;
+  };
+  const video = add("video", "");
+  video.src = p.clip; video.controls = video.autoplay = video.loop = true;
+  add("div", p.id + "  " + p.time, "id");
+  add("p", "your tags: " + (p.tags || "-"));
+  add("p", "Gemma: " + (p.caption || "-"), "muted");
+}
+
+// mouse: drag moves (2D) or turns (3D), scroll zooms
+stage.onpointerdown = e => { drag = [e.clientX, e.clientY]; moved = false; };
+onpointerup = () => { drag = null; };
+onpointermove = e => {
+  if (!drag) return;
+  const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+  drag = [e.clientX, e.clientY];
+  if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+  if (D.dims === 3) { turnY += dx * 0.01; turnX += dy * 0.01; } else { panX += dx; panY += dy; }
+  draw();
+};
+stage.onwheel = e => { e.preventDefault(); zoom *= Math.exp(-e.deltaY * 0.001); draw(); };
+onresize = draw;
+draw();
+</script>

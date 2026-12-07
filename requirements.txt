@@ -20,7 +20,8 @@ transformers>=4.45        # needed by SigLIP 2's tokenizer
 ftfy
 regex
 
-# local LLM (week 7) - it is just HTTP, requests is enough
+# week 7: the map of the archive, and the local LLM (just HTTP, requests is enough)
+umap-learn>=0.5
 requests>=2.31
 
 # the interface (week 8)
