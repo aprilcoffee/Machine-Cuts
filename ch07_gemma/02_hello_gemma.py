@@ -2,7 +2,7 @@
 
 Once:
     1. install Ollama from https://ollama.com
-    2. ollama pull gemma3:4b        (about 3.3 GB)
+    2. ollama pull gemma4:e2b       (several GB)
 
     python ch07_gemma/02_hello_gemma.py
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from vlab import llm  # noqa: E402
 
 # --- settings: change these, then run again ---------------------------------
-MODEL = "gemma3:4b"   # any model `ollama list` shows, e.g. "gemma3:1b" (faster), "gemma3:12b" (slower, better)
+MODEL = "gemma4:e2b"  # any model `ollama list` shows, e.g. "gemma4:e4b" (bigger, slower, better)
 PROMPT = ("In three sentences, describe what a film editor actually does. "
           "Write it for an art student, no jargon.")
 TEMPERATURE = 0.7     # 0 = the same answer every time, 1 = looser

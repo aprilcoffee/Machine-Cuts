@@ -17,15 +17,15 @@ pip install -r requirements.txt     # adds umap-learn, for 01
 ```
 
 Ollama is a program, not a pip package. Install it from
-<https://ollama.com>, then download the model once (about 3.3 GB, do it
-at home):
+<https://ollama.com> (already have it? update it: Gemma 4 needs a recent
+version), then download the model once, several GB, at home:
 
 ```bash
-ollama pull gemma3:4b
+ollama pull gemma4:e2b
 ollama list                         # check it's there
 ```
 
-`gemma3:4b` writes and also sees images (the 1b version only writes). To
+`gemma4:e2b` is the smallest Gemma 4; it writes and also sees images. To
 try another model, `ollama pull` it and change `MODEL` at the top of `02`
 or `03`.
 
@@ -69,7 +69,7 @@ sentence per shot into `shots.json` as `caption`, with the model's name.
 
 | setting | |
 |---|---|
-| `MODEL` | which Gemma looks; it must be one that sees images (not `gemma3:1b`) |
+| `MODEL` | which Gemma looks; it must be one that sees images |
 | `STYLE` | `"plain"`, `"poetic"` or `"tags"`: the three prompts are in `STYLES` |
 | `REDO` | `True` writes every caption again |
 | `LIMIT` | only the first N shots, to try it out; `None` = all |
@@ -89,7 +89,8 @@ ch04.
 | `No module named 'umap'` | `pip install umap-learn` |
 | `no vectors yet` | run `ch06_search_edit/01_embed_archive.py` |
 | `Ollama is not running` | open the Ollama app, or `ollama serve` |
-| `gemma3:4b has not been pulled yet` | `ollama pull gemma3:4b` |
+| `gemma4:e2b has not been pulled yet` | `ollama pull gemma4:e2b` |
+| Ollama says it does not know `gemma4` | update Ollama |
 | very slow | that is normal on a CPU: `LIMIT = 5` |
 
 ## Homework

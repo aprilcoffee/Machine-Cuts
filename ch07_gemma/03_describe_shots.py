@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from vlab import catalog, llm, paths  # noqa: E402
 
 # --- settings: change these, then run again ---------------------------------
-MODEL = "gemma3:4b"   # must see images: "gemma3:4b", "gemma3:12b" ... not "gemma3:1b"
+MODEL = "gemma4:e2b"  # must be one that sees images, e.g. "gemma4:e4b" (bigger, slower, better)
 STYLE = "poetic"      # how Gemma is asked: "plain", "poetic" or "tags" (see STYLES below)
 REDO = False          # True = write every caption again, also the ones that exist
 
